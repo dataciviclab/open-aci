@@ -72,7 +72,9 @@ Quando il repo è sincronizzato sul bucket del Lab, i clean/mart sono leggibili 
 
 ### 3. MCP del Lab
 
-I dataset esposti nel catalogo Lab sono interrogabili da agenti e CLI via toolkit MCP (`toolkit_find`, `toolkit_layer`, `toolkit_registry_show`).
+I dataset esposti nel catalogo Lab sono interrogabili con il server MCP
+`dataciviclab` ([dcl-mcp](https://github.com/dataciviclab/dcl-mcp)): `find`, `explore`, `gcs_query`
+(tabella `_data`; `layer="mart"` per i mart).
 
 ## Approfondimenti
 
