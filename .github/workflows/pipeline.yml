@@ -7,7 +7,12 @@ on:
       - "datasets/**"
   schedule:
     - cron: "0 6 1 * *"
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      datasets:
+        description: "Uno o più slug separati da virgola (o path del dataset.yml). Vuoto = tutti. Vedi ADR-002."
+        required: false
+        default: ""
 
 concurrency:
   group: pipeline-${{ github.event.pull_request.number || github.ref || 'schedule' }}
@@ -20,6 +25,9 @@ jobs:
     with:
       repo-slug: "${{ github.event.repository.name }}"
       run-command: "make run-all"
+      detect-paths: "datasets"
+      run-batch-command: "toolkit run --batch batch.txt"
+      datasets: ${{ inputs.datasets }}
     permissions:
       contents: write
       pull-requests: write
