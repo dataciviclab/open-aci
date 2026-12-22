@@ -64,7 +64,7 @@ WHERE alimentazione = 'Elettrica'
 GROUP BY anno ORDER BY anno;
 ```
 
-Dopo un run locale (`make run`), i parquet sono in `out/data/clean/` e `out/data/mart/`.
+Dopo un run locale (`make run`, o `make run YEARS=latest` per l'ultimo anno configurato), i parquet sono in `out/data/clean/` e `out/data/mart/`.
 
 ### 2. Parquet / GCS
 
