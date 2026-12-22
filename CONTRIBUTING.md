@@ -5,8 +5,10 @@ Repo dataset del Lab (archetipo Dataset, ADR-001).
 ## Comandi
 
 ```bash
-make check    # preflight dataset.yml
-make run      # pipeline toolkit
+make check    # preflight aggregato dataset.yml
+make run      # batch pipeline toolkit
+make run/<slug>  # un solo dataset
+make run-all YEARS=latest   # solo ultimo anno configurato
 make clean    # pulisci out/
 make test     # pytest
 ```
