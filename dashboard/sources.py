@@ -12,7 +12,6 @@ import streamlit as st
 from lab_connectors.duckdb.queries import (
     detect_local_root,
     load_mart_flat,
-    query_clean,
 )
 from lab_connectors.formatters import fmt_eur, fmt_num, fmt_pct
 from lab_connectors.registry import load_registry
@@ -41,21 +40,6 @@ def load_mart(slug: str, table: str):
     return load_mart_flat(slug, table, prefix=PREFIX, local_root=LOCAL_ROOT)
 
 
-@st.cache_data(ttl=3600, show_spinner=False)
-def query_prime(sql: str, years: tuple[int, ...] = tuple(range(2017, 2026))):
-    return query_clean(SLUG_PRIME, sql, list(years), prefix=PREFIX, local_root=LOCAL_ROOT)
-
-
-@st.cache_data(ttl=3600, show_spinner=False)
-def query_radiazioni(sql: str, years: tuple[int, ...] = tuple(range(2017, 2026))):
-    return query_clean(SLUG_RADIAZIONI, sql, list(years), prefix=PREFIX, local_root=LOCAL_ROOT)
-
-
-@st.cache_data(ttl=3600, show_spinner=False)
-def query_autotrend(sql: str, years: tuple[int, ...] = tuple(range(2019, 2026))):
-    return query_clean(SLUG_AUTOTREND, sql, list(years), prefix=PREFIX, local_root=LOCAL_ROOT)
-
-
 # Re-export per comodità pagine
 __all__ = [
     "PREFIX",
@@ -70,7 +54,4 @@ __all__ = [
     "fmt_pct",
     "get_registry",
     "load_mart",
-    "query_prime",
-    "query_radiazioni",
-    "query_autotrend",
 ]
