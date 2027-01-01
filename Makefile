@@ -14,7 +14,15 @@ STEP ?= all
 # datasets/  = dataset principali (una dir per dataset, ognuna con dataset.yml)
 # support/   = anagrafiche/support (qui: ISTAT via external, nessun dataset.yml locale)
 # I path relativi in dataset.yml sono risolti rispetto alla dir del file.
-DATASETS := $(shell find datasets -name dataset.yml 2>/dev/null | sort)
+#
+# Esclusione temporanea (issue #7): lod.aci.it è NXDOMAIN dal 2026-12-02.
+# Vale per il run completo (run/run-all/check); run-batch, dispatch selettivo
+# e `make run/<slug>` restano liberi per ritestare i 2 dataset quando la fonte
+# torna. Rimuovere questa lista quando l'issue #7 è risolta.
+EXCLUDE_DATASETS ?= aci-prime-iscrizioni-autovetture aci-radiazioni-classe-euro
+
+DATASETS := $(shell find datasets -name dataset.yml 2>/dev/null | sort | \
+  $(if $(strip $(EXCLUDE_DATASETS)),grep -v -F $(foreach d,$(EXCLUDE_DATASETS),-e datasets/$(d)/dataset.yml),cat))
 
 DATASET_BATCH := .tmp/datasets.txt
 CHECK_BATCH := .tmp/check.txt
