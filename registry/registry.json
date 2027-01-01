@@ -2,7 +2,7 @@
   "schema_version": 2,
   "repo": "open-aci",
   "source_repo": "dataciviclab/open-aci",
-  "updated_at": "2026-11-24",
+  "updated_at": "2027-01-01",
   "gcs": {
     "clean": "year",
     "prefix": "open-aci/"
@@ -77,7 +77,7 @@
         "aci_autotrend_mensile__mart_trend_mensile"
       ],
       "last_run": {
-        "at": "2026-11-24T23:35:05.781954+00:00",
+        "at": "2027-01-01T17:23:42.079332+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -164,7 +164,7 @@
         "aci_parco_comune__mart_provincia"
       ],
       "last_run": {
-        "at": "2026-11-24T23:36:08.594540+00:00",
+        "at": "2027-01-01T17:24:30.084249+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -238,7 +238,7 @@
         "aci_parco_comune_classe_euro__mart_comune_euro"
       ],
       "last_run": {
-        "at": "2026-11-24T23:35:28.542821+00:00",
+        "at": "2027-01-01T17:23:59.722035+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -299,7 +299,7 @@
         "aci_parco_provincia_eta__mart_provincia_eta"
       ],
       "last_run": {
-        "at": "2026-11-24T23:36:28.504836+00:00",
+        "at": "2027-01-01T17:24:44.765232+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -373,7 +373,7 @@
         "aci_parco_provincia_soggetto__mart_auto_per_1000_famiglie"
       ],
       "last_run": {
-        "at": "2026-11-24T23:36:59.880468+00:00",
+        "at": "2027-01-01T17:25:06.734500+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -438,7 +438,7 @@
         "aci_parco_regione_alimentazione__mart_italia_alimentazione"
       ],
       "last_run": {
-        "at": "2026-11-24T23:37:28.736706+00:00",
+        "at": "2027-01-01T17:25:27.639840+00:00",
         "year": 2023,
         "status": "SUCCESS"
       }
@@ -489,7 +489,7 @@
         "aci_parco_veicolare__mart_quota_alimentazione"
       ],
       "last_run": {
-        "at": "2026-11-24T23:37:49.094133+00:00",
+        "at": "2027-01-01T17:25:42.580434+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -723,7 +723,7 @@
         "aci_usato_proprieta__mart_usato_sintesi"
       ],
       "last_run": {
-        "at": "2026-11-24T23:40:39.357679+00:00",
+        "at": "2027-01-01T17:25:54.604795+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -980,6 +980,42 @@
       ]
     }
   ],
-  "checks": [],
+  "checks": [
+    {
+      "id": "aci_parco_comune",
+      "status": "warn",
+      "detail": "notes.md assente",
+      "action": "documentare fonte, grano, qualità e quirk del dataset",
+      "rule": "missing_notes"
+    },
+    {
+      "id": "aci_parco_comune_classe_euro",
+      "status": "warn",
+      "detail": "notes.md assente",
+      "action": "documentare fonte, grano, qualità e quirk del dataset",
+      "rule": "missing_notes"
+    },
+    {
+      "id": "aci_parco_provincia_eta",
+      "status": "warn",
+      "detail": "notes.md assente",
+      "action": "documentare fonte, grano, qualità e quirk del dataset",
+      "rule": "missing_notes"
+    },
+    {
+      "id": "aci_parco_provincia_soggetto",
+      "status": "warn",
+      "detail": "notes.md assente",
+      "action": "documentare fonte, grano, qualità e quirk del dataset",
+      "rule": "missing_notes"
+    },
+    {
+      "id": "aci_parco_regione_alimentazione",
+      "status": "warn",
+      "detail": "notes.md assente",
+      "action": "documentare fonte, grano, qualità e quirk del dataset",
+      "rule": "missing_notes"
+    }
+  ],
   "codelists": []
 }
